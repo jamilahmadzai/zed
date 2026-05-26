@@ -2558,7 +2558,7 @@ impl EditPredictionStore {
             && related_files.iter().all(|file| file.in_open_source_repo);
 
         let can_collect_data = !cfg!(test)
-            && is_open_source
+            && (is_open_source || cx.is_staff())
             && self.is_data_collection_enabled(cx)
             && matches!(self.edit_prediction_model, EditPredictionModel::Zeta);
         let capture_worktree_id = snapshot.file().map(|file| file.worktree_id(cx));
